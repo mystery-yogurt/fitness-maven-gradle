@@ -19,12 +19,12 @@ repositories {
 dependencies {
     // Use JUnit test framework.
     testImplementation("junit:junit:4.13.2")
-
+    implementation("org.fusesource.jansi:jansi:2.4.2")
     // This dependency is used by the application.
     implementation("com.google.guava:guava:32.1.3-jre")
 }
 
 application {
     // Define the main class for the application.
-    mainClass.set("by.gstu.project.App")
+    mainClass.set("by.gstu.project.Main")
 }
