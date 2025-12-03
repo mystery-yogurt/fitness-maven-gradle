@@ -1,4 +1,4 @@
-package by.gstu.project;
+package by.gstu.project.core;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

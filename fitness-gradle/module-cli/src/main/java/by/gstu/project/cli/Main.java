@@ -1,8 +1,8 @@
-package by.gstu.project;
+package by.gstu.project.cli;
 
-/*import by.gstu.project.core.Client;
+import by.gstu.project.core.Client;
 import by.gstu.project.core.Trainer;
-import by.gstu.project.core.TrainingSession;*/
+import by.gstu.project.core.TrainingSession;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

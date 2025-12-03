@@ -8,4 +8,4 @@
  */
 
 rootProject.name = "fitness-gradle"
-include("app")
+include("module-core", "module-cli")
