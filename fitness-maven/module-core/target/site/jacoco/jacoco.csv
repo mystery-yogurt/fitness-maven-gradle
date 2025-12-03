@@ -1,5 +1,0 @@
-GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
-module-core,by.gstu.project.core,Trainer,20,22,0,0,1,8,1,4,1,4
-module-core,by.gstu.project.core,TrainingSession,27,22,0,0,3,8,3,3,3,3
-module-core,by.gstu.project.core,Client.MembershipType,0,21,0,0,0,1,0,1,0,1
-module-core,by.gstu.project.core,Client,20,22,0,0,1,8,1,4,1,4
