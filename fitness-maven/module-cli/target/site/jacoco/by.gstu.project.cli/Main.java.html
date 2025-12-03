@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">module-cli</a> &gt; <a href="index.source.html" class="el_package">by.gstu.project.cli</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package by.gstu.project.cli;
+
+import by.gstu.project.core.Client;
+import by.gstu.project.core.Trainer;
+import by.gstu.project.core.TrainingSession;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+import java.util.stream.Collectors;
+
+<span class="nc" id="L14">public class Main {</span>
+<span class="fc" id="L15">    private static final List&lt;Trainer&gt; trainers = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L16">    private static final List&lt;Client&gt; clients = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L17">    private static final List&lt;TrainingSession&gt; sessions = new ArrayList&lt;&gt;();</span>
+
+    public static void main(String[] args) {
+<span class="nc" id="L20">        seedData();</span>
+<span class="nc" id="L21">        runConsole();</span>
+<span class="nc" id="L22">    }</span>
+
+    public static List&lt;TrainingSession&gt; findSessionsByTrainer(List&lt;TrainingSession&gt; sessions, String trainerName) {
+<span class="pc bpc" id="L25" title="2 of 4 branches missed.">        if (trainerName == null || trainerName.trim().isEmpty()) {</span>
+<span class="nc" id="L26">            return new ArrayList&lt;&gt;();</span>
+        }
+<span class="fc" id="L28">        final String lowerCaseName = trainerName.trim().toLowerCase();</span>
+<span class="fc" id="L29">        return sessions.stream()</span>
+<span class="fc" id="L30">                .filter(s -&gt; s.getTrainer().getName().toLowerCase().contains(lowerCaseName))</span>
+<span class="fc" id="L31">                .collect(Collectors.toList());</span>
+    }
+
+    public static List&lt;Client&gt; filterClientsByMembership(List&lt;Client&gt; clients, Client.MembershipType type) {
+<span class="fc" id="L35">        return clients.stream()</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">                .filter(c -&gt; c.getMembershipType() == type)</span>
+<span class="fc" id="L37">                .collect(Collectors.toList());</span>
+    }
+
+    private static void seedData() {
+<span class="nc" id="L41">        Trainer trainer1 = new Trainer(&quot;Иван Петров&quot;, &quot;Силовые тренировки&quot;);</span>
+<span class="nc" id="L42">        Trainer trainer2 = new Trainer(&quot;Анна Сидорова&quot;, &quot;Йога&quot;);</span>
+<span class="nc" id="L43">        trainers.addAll(Arrays.asList(trainer1, trainer2));</span>
+
+<span class="nc" id="L45">        clients.add(new Client(&quot;Алексей Смирнов&quot;, Client.MembershipType.FULL));</span>
+<span class="nc" id="L46">        clients.add(new Client(&quot;Ольга Кузнецова&quot;, Client.MembershipType.DAY));</span>
+<span class="nc" id="L47">        clients.add(new Client(&quot;Дмитрий Васильев&quot;, Client.MembershipType.MORNING));</span>
+<span class="nc" id="L48">        clients.add(new Client(&quot;Елена Михайлова&quot;, Client.MembershipType.FULL));</span>
+
+<span class="nc" id="L50">        sessions.add(new TrainingSession(&quot;Тяжелая атлетика&quot;, trainer1, LocalDateTime.now().plusHours(2)));</span>
+<span class="nc" id="L51">        sessions.add(new TrainingSession(&quot;Хатха-йога&quot;, trainer2, LocalDateTime.now().plusHours(3)));</span>
+<span class="nc" id="L52">        sessions.add(new TrainingSession(&quot;Функциональный тренинг&quot;, trainer1, LocalDateTime.now().plusDays(1)));</span>
+<span class="nc" id="L53">    }</span>
+    
+    private static void runConsole() {
+<span class="nc" id="L56">        Scanner sc = new Scanner(System.in);</span>
+        while (true) {
+<span class="nc" id="L58">            printMenu();</span>
+<span class="nc" id="L59">            String cmd = sc.nextLine().trim();</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">            if (&quot;exit&quot;.equalsIgnoreCase(cmd)) break;</span>
+<span class="nc bnc" id="L61" title="All 5 branches missed.">            switch (cmd) {</span>
+<span class="nc" id="L62">                case &quot;1&quot;: findSessionsByTrainerUI(sc); break;</span>
+<span class="nc" id="L63">                case &quot;2&quot;: filterClientsByMembershipUI(sc); break;</span>
+<span class="nc" id="L64">                case &quot;3&quot;: System.out.println(sessions); break;</span>
+<span class="nc" id="L65">                case &quot;4&quot;: System.out.println(clients); break;</span>
+                default:
+<span class="nc" id="L67">                    System.out.println(&quot;Неизвестная команда.&quot;);</span>
+            }
+<span class="nc" id="L69">        }</span>
+<span class="nc" id="L70">        sc.close();</span>
+<span class="nc" id="L71">    }</span>
+
+    private static void printMenu() {
+<span class="nc" id="L74">        System.out.println(&quot;\n=== Меню Фитнес-клуба ===&quot;);</span>
+<span class="nc" id="L75">        System.out.println(&quot;1 - Поиск занятий по тренеру&quot;);</span>
+<span class="nc" id="L76">        System.out.println(&quot;2 - Фильтрация клиентов по абонементу&quot;);</span>
+<span class="nc" id="L77">        System.out.println(&quot;3 - Показать все занятия&quot;);</span>
+<span class="nc" id="L78">        System.out.println(&quot;4 - Показать всех клиентов&quot;);</span>
+<span class="nc" id="L79">        System.out.println(&quot;exit - Выход&quot;);</span>
+<span class="nc" id="L80">        System.out.print(&quot;Команда: &quot;);</span>
+<span class="nc" id="L81">    }</span>
+    
+    private static void findSessionsByTrainerUI(Scanner sc) {
+<span class="nc" id="L84">        System.out.print(&quot;Введите имя тренера: &quot;);</span>
+<span class="nc" id="L85">        String name = sc.nextLine();</span>
+<span class="nc" id="L86">        List&lt;TrainingSession&gt; result = findSessionsByTrainer(sessions, name);</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        if (result.isEmpty()) {</span>
+<span class="nc" id="L88">            System.out.println(&quot;Занятия не найдены.&quot;);</span>
+        } else {
+<span class="nc" id="L90">            result.forEach(System.out::println);</span>
+        }
+<span class="nc" id="L92">    }</span>
+    
+    private static void filterClientsByMembershipUI(Scanner sc) {
+<span class="nc" id="L95">        System.out.print(&quot;Введите тип абонемента (FULL, DAY, MORNING): &quot;);</span>
+<span class="nc" id="L96">        String typeStr = sc.nextLine().trim().toUpperCase();</span>
+        try {
+<span class="nc" id="L98">            Client.MembershipType type = Client.MembershipType.valueOf(typeStr);</span>
+<span class="nc" id="L99">            List&lt;Client&gt; result = filterClientsByMembership(clients, type);</span>
+<span class="nc" id="L100">            result.forEach(System.out::println);</span>
+<span class="nc" id="L101">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L102">            System.out.println(&quot;Неверный тип абонемента.&quot;);</span>
+<span class="nc" id="L103">        }</span>
+<span class="nc" id="L104">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

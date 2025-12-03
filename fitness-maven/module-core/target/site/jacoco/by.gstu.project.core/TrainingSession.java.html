@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TrainingSession.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">module-core</a> &gt; <a href="index.source.html" class="el_package">by.gstu.project.core</a> &gt; <span class="el_source">TrainingSession.java</span></div><h1>TrainingSession.java</h1><pre class="source lang-java linenums">package by.gstu.project.core;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public class TrainingSession {
+    private final String id;
+    private String name;
+    private Trainer trainer;
+    private LocalDateTime startTime;
+
+<span class="fc" id="L12">    public TrainingSession(String name, Trainer trainer, LocalDateTime startTime) {</span>
+<span class="fc" id="L13">        this.id = UUID.randomUUID().toString();</span>
+<span class="fc" id="L14">        this.name = name;</span>
+<span class="fc" id="L15">        this.trainer = trainer;</span>
+<span class="fc" id="L16">        this.startTime = startTime;</span>
+<span class="fc" id="L17">    }</span>
+
+<span class="nc" id="L19">    public String getId() { return id; }</span>
+<span class="fc" id="L20">    public String getName() { return name; }</span>
+<span class="fc" id="L21">    public Trainer getTrainer() { return trainer; }</span>
+<span class="nc" id="L22">    public LocalDateTime getStartTime() { return startTime; }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L26">        return String.format(&quot;Session{name='%s', trainer=%s, time=%s}&quot;, name, trainer.getName(), startTime);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
