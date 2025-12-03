@@ -28,3 +28,13 @@ application {
     // Define the main class for the application.
     mainClass.set("by.gstu.project.Main")
 }
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+}
+
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+    systemProperty("file.encoding", "Cp866")
+
+}
